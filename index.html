@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>8. Sınıf 2. Dönem 1. Sınav Hazırlık | Barış Hoca</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap');
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: #fff;
+            width: 100%;
+            max-width: 800px;
+            border-radius: 20px;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .header {
+            background: #4a90e2;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            font-size: 1.5rem;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+
+        .content {
+            padding: 30px;
+        }
+
+        .screen {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .screen.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h2 { margin-bottom: 20px; color: #2c3e50; }
+        p { margin-bottom: 15px; line-height: 1.6; }
+
+        .btn {
+            background: #ff6b6b;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            font-size: 1.1rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            display: inline-block;
+            margin-top: 10px;
+        }
+
+        .btn:hover {
+            background: #ff5252;
+            transform: scale(1.05);
+        }
+
+        .btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* Quiz Styles */
+        .question-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            font-weight: 600;
+            color: #7f8c8d;
+        }
+
+        .question-text {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 25px;
+            color: #2c3e50;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .option {
+            background: #f1f2f6;
+            border: 2px solid #eccc68;
+            padding: 15px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-weight: 600;
+        }
+
+        .option:hover {
+            background: #eccc68;
+            color: #fff;
+        }
+
+        .option.selected {
+            background: #2ed573;
+            border-color: #2ed573;
+            color: white;
+        }
+
+        .nav-buttons {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 30px;
+        }
+
+        /* Result & AI Screen */
+        .result-box {
+            text-align: center;
+            padding: 20px;
+            background: #f1f2f6;
+            border-radius: 15px;
+            margin-bottom: 25px;
+        }
+
+        .score-text {
+            font-size: 3rem;
+            font-weight: 800;
+            color: #4a90e2;
+        }
+
+        .ai-section {
+            background: #e8f4fd;
+            padding: 20px;
+            border-radius: 15px;
+            border-left: 5px solid #4a90e2;
+        }
+
+        .input-group {
+            margin-bottom: 15px;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+            color: #34495e;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #bdc3c7;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+
+        #ai-response {
+            margin-top: 20px;
+            padding: 15px;
+            background: #fff;
+            border-radius: 10px;
+            min-height: 100px;
+            border: 1px solid #eee;
+            font-size: 0.95rem;
+            white-space: pre-wrap;
+        }
+        
+        .loader {
+            display: none;
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #3498db;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            animation: spin 1s linear infinite;
+            margin: 10px auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="header">
+            Barış Hoca ile 8. Sınıf Sınav Kampı
+        </div>
+        <div class="content">
+            
+            <div id="start-screen" class="screen active">
+                <h2>Hoş Geldin!</h2>
+                <p>Bu sınav, 8. Sınıf Matematik, Fen Bilimleri ve Türkçe derslerinin 2. Dönem 1. Ortak Yazılı konularını (MEB Kazanımları) kapsamaktadır.</p>
+                <p>Önünde özenle hazırlanmış tam <strong>50 soru</strong> var. Sınav bittiğinde yapay zeka senin için özel bir değerlendirme yapacak.</p>
+                <button class="btn" onclick="startQuiz()">Sınava Başla</button>
+            </div>
+
+            <div id="quiz-screen" class="screen">
+                <div class="question-header">
+                    <span id="q-category">Ders: Matematik</span>
+                    <span id="q-counter">Soru: 1 / 50</span>
+                </div>
+                <div class="question-text" id="question-text">Soru metni buraya gelecek...</div>
+                <div class="options" id="options-container">
+                </div>
+                <div class="nav-buttons">
+                    <button class="btn" id="next-btn" onclick="nextQuestion()" disabled>İleri ➔</button>
+                </div>
+            </div>
+
+            <div id="result-screen" class="screen">
+                <h2>Sınav Tamamlandı!</h2>
+                <div class="result-box">
+                    <p>Toplam Doğru Sayın</p>
+                    <div class="score-text" id="score-display">0 / 50</div>
+                </div>
+
+                <div class="ai-section">
+                    <h3>🤖 Yapay Zeka Sınav Analizi</h3>
+                    <p>Sınav sonucuna ve boş/yanlış bıraktığın konulara göre sana özel bir çalışma programı ve değerlendirme alabilirsin.</p>
+                    
+                    <div class="input-group">
+                        <label for="apiKey">API Anahtarı (Google Gemini vb.):</label>
+                        <input type="password" id="apiKey" placeholder="AI API Anahtarınızı girin...">
+                    </div>
+                    <div class="input-group">
+                        <label for="modelName">Model İsmi:</label>
+                        <input type="text" id="modelName" value="gemini-1.5-flash" placeholder="Örn: gemini-1.5-flash">
+                    </div>
+                    <button class="btn" style="background:#3498db;" onclick="generateAIEvaluation()">Analiz Et</button>
+                    
+                    <div class="loader" id="ai-loader"></div>
+                    <div id="ai-response">API anahtarını girip 'Analiz Et' butonuna basarak değerlendirmeyi görebilirsin.</div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        // BARIŞ HOCA İÇİN ÖZEL HAZIRLANMIŞ 50 SORULUK VERİTABANI
+        const questions = [
+            // MATEMATİK (Cebirsel İfadeler, Çarpma, Çarpanlara Ayırma, Denklemler, Doğrusal İlişkiler) - 17 Soru
+            { category: "Matematik", subject: "Basit Cebirsel İfadeler", text: "Bir sayının 3 katının 4 eksiğini veren cebirsel ifade aşağıdakilerden hangisidir?", options: ["3x + 4", "3x - 4", "3(x - 4)", "4x - 3"], answer: 1 },
+            { category: "Matematik", subject: "Basit Cebirsel İfadeler", text: "Kenar uzunluğu 'a' birim olan bir karenin çevresini gösteren cebirsel ifade hangisidir?", options: ["a²", "2a", "4a", "a/4"], answer: 2 },
+            { category: "Matematik", subject: "Cebirsel İfadelerin Çarpımı", text: "(2x) . (5y) işleminin sonucu aşağıdakilerden hangisidir?", options: ["10xy", "7xy", "10x + y", "2x5y"], answer: 0 },
+            { category: "Matematik", subject: "Cebirsel İfadelerin Çarpımı", text: "3x(2x - 4) işleminin sonucu hangisidir?", options: ["6x² - 12", "6x² - 12x", "5x - 12x", "6x - 12"], answer: 1 },
+            { category: "Matematik", subject: "Cebirsel İfadelerin Çarpımı", text: "(x + 2)(x + 3) işleminin sonucu aşağıdakilerden hangisidir?", options: ["x² + 5x + 6", "x² + 6x + 5", "x² + 5", "x² + 6"], answer: 0 },
+            { category: "Matematik", subject: "Çarpanlara Ayırma", text: "x² - 16 ifadesinin çarpanlarına ayrılmış hali hangisidir?", options: ["(x-4)(x-4)", "(x-16)(x+1)", "(x-4)(x+4)", "(x+4)(x+4)"], answer: 2 },
+            { category: "Matematik", subject: "Çarpanlara Ayırma", text: "4x² + 12x + 9 tam kare özdeşliğinin çarpanlara ayrılmış hali hangisidir?", options: ["(2x+3)²", "(4x+3)²", "(2x+9)²", "(2x-3)²"], answer: 0 },
+            { category: "Matematik", subject: "Çarpanlara Ayırma", text: "5x² - 20x ifadesi ortak çarpan parantezine alındığında hangisi elde edilir?", options: ["5(x²-20)", "5x(x-4)", "x(5x-20)", "5x(x-20)"], answer: 1 },
+            { category: "Matematik", subject: "Birinci Dereceden Denklemler", text: "2x + 5 = 17 denklemini sağlayan x değeri kaçtır?", options: ["5", "6", "7", "8"], answer: 1 },
+            { category: "Matematik", subject: "Birinci Dereceden Denklemler", text: "3(x - 2) = x + 8 denklemini sağlayan x değeri kaçtır?", options: ["5", "6", "7", "8"], answer: 2 },
+            { category: "Matematik", subject: "Koordinat Sistemi", text: "Koordinat sisteminde A(-3, 4) noktası hangi bölgededir?", options: ["1. Bölge", "2. Bölge", "3. Bölge", "4. Bölge"], answer: 1 },
+            { category: "Matematik", subject: "Koordinat Sistemi", text: "Orijin noktasının koordinatları aşağıdakilerden hangisidir?", options: ["(1,1)", "(-1,-1)", "(0,1)", "(0,0)"], answer: 3 },
+            { category: "Matematik", subject: "Doğrusal İlişki", text: "İçinde 50 TL olan bir kumbaraya her gün 10 TL atılmaktadır. Gün sayısı (x) ile kumbaradaki para (y) arasındaki doğrusal ilişki denklemi hangisidir?", options: ["y = 10x", "y = 50x + 10", "y = 10x + 50", "y = x + 50"], answer: 2 },
+            { category: "Matematik", subject: "Doğrusal İlişki", text: "y = 2x - 4 denkleminde x=3 için y'nin değeri kaçtır?", options: ["2", "4", "6", "8"], answer: 0 },
+            { category: "Matematik", subject: "Doğrunun Eğimi", text: "y = 3x + 5 doğrusunun eğimi kaçtır?", options: ["-5", "3", "5", "1/3"], answer: 1 },
+            { category: "Matematik", subject: "Doğrunun Eğimi", text: "A(1, 2) ve B(3, 6) noktalarından geçen doğrunun eğimi kaçtır?", options: ["1", "2", "3", "4"], answer: 1 },
+            { category: "Matematik", subject: "Doğrunun Eğimi", text: "Dikey uzunluğu 4 m, yatay uzunluğu 8 m olan bir rampanın eğimi yüzde kaçtır?", options: ["%20", "%40", "%50", "%80"], answer: 2 },
+
+            // FEN BİLİMLERİ (Fiziksel Olaylar: Basit Makineler, Canlılar ve Yaşam: Besin Zinciri, Fotosentez, Solunum) - 17 Soru
+            { category: "Fen Bilimleri", subject: "Basit Makineler", text: "Aşağıdakilerden hangisi basit makinelerin sağladığı avantajlardan biri DEĞİLDİR?", options: ["İşten kazanç sağlamak", "Kuvvetten kazanç sağlamak", "Yoldan kazanç sağlamak", "Kuvvetin yönünü değiştirmek"], answer: 0 },
+            { category: "Fen Bilimleri", subject: "Basit Makineler", text: "Sabit makaralar ile ilgili aşağıdakilerden hangisi doğrudur?", options: ["Kuvvetten kazanç sağlar", "Yoldan kazanç sağlar", "Sadece kuvvetin yönünü değiştirir", "İşten kazanç sağlar"], answer: 2 },
+            { category: "Fen Bilimleri", subject: "Basit Makineler", text: "Hareketli bir makarada 60 N'luk bir yükü kaldırmak için en az kaç N'luk kuvvet uygulanmalıdır? (Makara ağırlığı önemsiz)", options: ["30 N", "60 N", "120 N", "15 N"], answer: 0 },
+            { category: "Fen Bilimleri", subject: "Basit Makineler", text: "Eğik düzlemde yükseklik sabit kalmak şartıyla, rampa uzunluğu artırılırsa ne olur?", options: ["Kuvvet kazancı azalır", "Kuvvet kazancı artar", "Yoldan kazanç artar", "İş kazancı artar"], answer: 1 },
+            { category: "Fen Bilimleri", subject: "Basit Makineler", text: "Günlük hayatta kullandığımız ceviz kıracağı hangi basit makine türüne örnektir?", options: ["Desteğin ortada olduğu kaldıraç", "Yükün ortada olduğu kaldıraç", "Kuvvetin ortada olduğu kaldıraç", "Çıkrık"], answer: 1 },
+            { category: "Fen Bilimleri", subject: "Basit Makineler", text: "Aşağıdakilerden hangisi çıkrık prensibiyle çalışır?", options: ["Makas", "Kuyudan su çekme düzeneği", "Tahterevalli", "Eğik düzlem"], answer: 1 },
+            { category: "Fen Bilimleri", subject: "Basit Makineler", text: "Bir inşaat ustası tuğlaları üst kata çıkarmak için hangi basit makine düzeneğini kullanırsa kuvvetten en çok kazanç sağlar?", options: ["Sadece sabit makara", "Palanga sistemi", "Kaldıraç", "Eğik düzlem (çok dik)"], answer: 1 },
+            { category: "Fen Bilimleri", subject: "Besin Zinciri", text: "Bir besin zincirinin ilk halkasında daima hangi canlı grubu bulunur?", options: ["Etçiller", "Otçullar", "Üreticiler", "Ayrıştırıcılar"], answer: 2 },
+            { category: "Fen Bilimleri", subject: "Besin Zinciri", text: "Aşağıdakilerden hangisi bir üretici canlıdır?", options: ["Şapkalı mantar", "İnsan", "Erelti otu", "Aslan"], answer: 2 },
+            { category: "Fen Bilimleri", subject: "Besin Zinciri", text: "Besin piramidinde aşağıdan yukarıya doğru çıkıldıkça aktarılan enerji miktarı nasıl değişir?", options: ["Artar", "Değişmez", "Önce artar sonra azalır", "Azalır"], answer: 3 },
+            { category: "Fen Bilimleri", subject: "Besin Zinciri", text: "Ayrıştırıcıların (çürükçüller) ekosistemdeki en önemli görevi nedir?", options: ["Oksijen üretmek", "Madde döngüsünü sağlamak", "Güneş enerjisini hapsetmek", "Suyu temizlemek"], answer: 1 },
+            { category: "Fen Bilimleri", subject: "Fotosentez", text: "Bitkilerin fotosentez yapabilmesi için aşağıdakilerden hangisine ihtiyacı YOKTUR?", options: ["Güneş ışığı", "Oksijen", "Karbondioksit", "Su"], answer: 1 },
+            { category: "Fen Bilimleri", subject: "Fotosentez", text: "Fotosentez sonucu dışarıya hangi gaz verilir?", options: ["Karbondioksit", "Azot", "Oksijen", "Hidrojen"], answer: 2 },
+            { category: "Fen Bilimleri", subject: "Fotosentez", text: "Kloroplast organeli bulunmayan bir canlı aşağıdakilerden hangisini yapamaz?", options: ["Solunum", "Besin üretimi (Fotosentez)", "Üreme", "Boşaltım"], answer: 1 },
+            { category: "Fen Bilimleri", subject: "Solunum", text: "Canlılarda solunumun temel amacı nedir?", options: ["Besin üretmek", "Enerji (ATP) üretmek", "Oksijen üretmek", "Büyümek"], answer: 1 },
+            { category: "Fen Bilimleri", subject: "Solunum", text: "Oksijenli solunum sonucunda aşağıdakilerden hangileri açığa çıkar?", options: ["Besin ve Oksijen", "Karbondioksit, Su ve Enerji", "Sadece Enerji", "Su ve Oksijen"], answer: 1 },
+            { category: "Fen Bilimleri", subject: "Solunum", text: "Yoğun egzersiz yapan bir sporcunun kas hücrelerinde oksijen yetersiz kaldığında hangi olay gerçekleşir?", options: ["Oksijensiz solunum (Laktik asit fermantasyonu)", "Fotosentez", "Etil alkol fermantasyonu", "Sindirim"], answer: 0 },
+
+            // TÜRKÇE (Söz Varlığı, Anlama, Yazma, Anlatım Bozuklukları) - 16 Soru
+            { category: "Türkçe", subject: "Söz Varlığı", text: "'Ağır' kelimesi aşağıdaki cümlelerin hangisinde 'yavaş' anlamında kullanılmıştır?", options: ["Bu kutu çok ağır, kaldıramıyorum.", "İşleyen demir ışıldar, ağır adımlarla ilerliyordu.", "Ağır bir koku tüm odayı sarmıştı.", "Bana çok ağır sözler söyledi."], answer: 1 },
+            { category: "Türkçe", subject: "Söz Varlığı", text: "Aşağıdaki altı çizili kelimelerden hangisi mecaz anlamıyla kullanılmıştır?", options: ["<u style='text-decoration: underline'>Boş</u> bardakları masadan topladı.", "Bu <u style='text-decoration: underline'>karanlık</u> işlerden uzak durmalısın.", "Ağacın <u style='text-decoration: underline'>kuru</u> dallarını kestik.", "Sobanın <u style='text-decoration: underline'>sıcaklığı</u> odayı ısıttı."], answer: 1 },
+            { category: "Türkçe", subject: "Söz Varlığı", text: "Bağlamdan hareketle 'mütevazı' kelimesinin eş anlamlısı aşağıdakilerden hangisidir?", options: ["Kibirli", "Alçakgönüllü", "Cesur", "Çalışkan"], answer: 1 },
+            { category: "Türkçe", subject: "Anlatım Bozuklukları", text: "Aşağıdaki cümlelerin hangisinde gereksiz sözcük kullanımından kaynaklanan bir anlatım bozukluğu vardır?", options: ["Onunla ilk tanışmamız tesadüftü.", "Yarın okula gideceğim.", "Kitap okumayı çok severim.", "Hava çok güzeldi."], answer: 0 },
+            { category: "Türkçe", subject: "Anlatım Bozuklukları", text: "'Sınıftaki mevcut öğrencilerin hepsi dışarı çıktı.' cümlesindeki anlatım bozukluğunun nedeni nedir?", options: ["Özne-yüklem uyumsuzluğu", "Gereksiz sözcük (mevcut) kullanılması", "Mantık hatası", "Zamir eksikliği"], answer: 1 },
+            { category: "Türkçe", subject: "Anlatım Bozuklukları", text: "Aşağıdakilerin hangisinde anlam belirsizliğinden kaynaklı bir bozukluk vardır?", options: ["Ona yardım etmelisin.", "Kardeşini dün parkta gördüm.", "Hızlıca koşarak uzaklaştı.", "Soruları dikkatli çözdü."], answer: 1 },
+            { category: "Türkçe", subject: "Anlama (Metin)", text: "Bir metnin ana fikri genellikle neyi ifade eder?", options: ["Yazarın metni yazma amacını, vermek istediği asıl mesajı", "Metindeki karakterlerin isimlerini", "Olayın geçtiği yeri", "Kullanılan kelime sayısını"], answer: 0 },
+            { category: "Türkçe", subject: "Anlama (Metin)", text: "Aşağıdakilerden hangisi bir metnin yardımcı düşüncesi olabilir?", options: ["Metnin tamamını kapsayan temel yargı", "Ana fikri destekleyen, açıklayan yan yargılar", "Sadece başlık", "Sadece yazarın biyografisi"], answer: 1 },
+            { category: "Türkçe", subject: "Anlama (Gerçek ve Kurgusal)", text: "Aşağıdaki cümlelerin hangisinde kurgusal (hayal ürünü) bir unsur vardır?", options: ["Güneş doğudan doğar.", "Küçük karınca, ağustos böceğine nasihat ediyordu.", "Ankara, Türkiye'nin başkentidir.", "Sular 100 derecede kaynar."], answer: 1 },
+            { category: "Türkçe", subject: "Anlama (Gerçek ve Kurgusal)", text: "Hangi cümle tamamen gerçek unsurlardan oluşmaktadır?", options: ["Ağaçlar rüzgarda fısıldaşıyordu.", "Bulutlar pamuk şeker gibiydi.", "Kedimiz pamuk, mamasını yiyip uyudu.", "Uçan halısıyla diyarları gezdi."], answer: 2 },
+            { category: "Türkçe", subject: "Düşünceyi Geliştirme Yolları", text: "'İstanbul'un nüfusu Ankara'dan fazladır.' cümlesinde hangi düşünceyi geliştirme yolu kullanılmıştır?", options: ["Tanımlama", "Örneklendirme", "Karşılaştırma", "Tanık Gösterme"], answer: 2 },
+            { category: "Türkçe", subject: "Düşünceyi Geliştirme Yolları", text: "'Şiir, kelimelerle çizilen bir resimdir.' cümlesi aşağıdakilerden hangisine örnektir?", options: ["Tanımlama", "Karşılaştırma", "Sayısal Verilerden Yararlanma", "Benzetme"], answer: 0 },
+            { category: "Türkçe", subject: "Düşünceyi Geliştirme Yolları", text: "Yazarın, savunduğu düşünceyi kanıtlamak için ünlü birinin sözüne yer vermesi hangi yöntemdir?", options: ["Örneklendirme", "Tanık Gösterme", "Karşılaştırma", "Tanımlama"], answer: 1 },
+            { category: "Türkçe", subject: "Yazma (Form Doldurma)", text: "Resmi bir form doldurulurken aşağıdakilerden hangisine dikkat edilmelidir?", options: ["Renkli kalem kullanmaya", "İstenilen bilgileri eksiksiz ve doğru yazmaya", "Uzun cümleler kurmaya", "Sadece ismini yazmaya"], answer: 1 },
+            { category: "Türkçe", subject: "Yazma (Yönergeler)", text: "Bir deneyin yapılış aşamalarını sırasıyla anlatan metin türü hangisine örnektir?", options: ["Şiir", "Hikaye", "Yönerge", "Masal"], answer: 2 },
+            { category: "Türkçe", subject: "Yazma (Cümle Türleri)", text: "'Bugün hava çok güzel.' cümlesi yükleminin türüne göre nasıl bir cümledir?", options: ["Fiil (Eylem) cümlesi", "İsim (Ad) cümlesi", "Devrik cümle", "Soru cümlesi"], answer: 1 }
+        ];
+
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let userAnswers = []; // Doğru/Yanlış ve konu analizi için
+
+        // DOM Elements
+        const startScreen = document.getElementById('start-screen');
+        const quizScreen = document.getElementById('quiz-screen');
+        const resultScreen = document.getElementById('result-screen');
+        const qCategory = document.getElementById('q-category');
+        const qCounter = document.getElementById('q-counter');
+        const questionText = document.getElementById('question-text');
+        const optionsContainer = document.getElementById('options-container');
+        const nextBtn = document.getElementById('next-btn');
+        const scoreDisplay = document.getElementById('score-display');
+        const aiResponse = document.getElementById('ai-response');
+        const aiLoader = document.getElementById('ai-loader');
+
+        let selectedOptionIndex = null;
+
+        function startQuiz() {
+            startScreen.classList.remove('active');
+            quizScreen.classList.add('active');
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            selectedOptionIndex = null;
+            nextBtn.disabled = true;
+            
+            const q = questions[currentQuestionIndex];
+            qCategory.textContent = `Ders: ${q.category} - ${q.subject}`;
+            qCounter.textContent = `Soru: ${currentQuestionIndex + 1} / ${questions.length}`;
+            questionText.innerHTML = q.text;
+
+            optionsContainer.innerHTML = '';
+            const letters = ['A', 'B', 'C', 'D'];
+            
+            q.options.forEach((opt, index) => {
+                const optionDiv = document.createElement('div');
+                optionDiv.className = 'option';
+                optionDiv.innerHTML = `<strong>${letters[index]})</strong> ${opt}`;
+                optionDiv.onclick = () => selectOption(index, optionDiv);
+                optionsContainer.appendChild(optionDiv);
+            });
+        }
+
+        function selectOption(index, element) {
+            // Remove selected class from all
+            const allOptions = optionsContainer.querySelectorAll('.option');
+            allOptions.forEach(opt => opt.classList.remove('selected'));
+            
+            // Add selected class to current
+            element.classList.add('selected');
+            selectedOptionIndex = index;
+            nextBtn.disabled = false;
+        }
+
+        function nextQuestion() {
+            const q = questions[currentQuestionIndex];
+            const isCorrect = (selectedOptionIndex === q.answer);
+            
+            if(isCorrect) score++;
+            
+            userAnswers.push({
+                category: q.category,
+                subject: q.subject,
+                correct: isCorrect
+            });
+
+            currentQuestionIndex++;
+
+            if(currentQuestionIndex < questions.length) {
+                loadQuestion();
+            } else {
+                showResults();
+            }
+        }
+
+        function showResults() {
+            quizScreen.classList.remove('active');
+            resultScreen.classList.add('active');
+            scoreDisplay.textContent = `${score} / ${questions.length}`;
+        }
+
+        async function generateAIEvaluation() {
+            const apiKey = document.getElementById('apiKey').value.trim();
+            const modelName = document.getElementById('modelName').value.trim();
+
+            if(!apiKey) {
+                alert("Lütfen API anahtarını girin.");
+                return;
+            }
+
+            // Yanlış yapılan konuları analiz et
+            const wrongAnswers = userAnswers.filter(ans => !ans.correct);
+            let wrongSubjectsList = [];
+            
+            if(wrongAnswers.length > 0) {
+                const subjects = [...new Set(wrongAnswers.map(ans => `${ans.category} - ${ans.subject}`))];
+                wrongSubjectsList = subjects.join(', ');
+            } else {
+                wrongSubjectsList = "Hiç eksiği yok, mükemmel!";
+            }
+
+            const promptText = `Benim adım Barış Hoca. 8. Sınıf öğrencime LGS öncesi 2. Dönem 1. Yazılı denemesi yaptım. Sınav toplam 50 soruydu. Öğrencinin Doğru Sayısı: ${score}. Yanlış yaptığı veya boş bıraktığı konular şunlar: ${wrongSubjectsList}. Bir eğitimci olarak öğrenciye hitaben, samimi, motive edici, eksik konularına yönelik kısa tavsiyeler içeren genel bir sınav değerlendirmesi yazar mısın?`;
+
+            aiLoader.style.display = 'block';
+            aiResponse.textContent = "Barış Hoca'nın yapay zeka asistanı analizi hazırlıyor, lütfen bekleyin...";
+
+            try {
+                // Google Gemini REST API Kullanımı (v1beta)
+                const url = `https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent?key=${apiKey}`;
+                
+                const response = await fetch(url, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        contents: [{ parts: [{ text: promptText }] }]
+                    })
+                });
+
+                const data = await response.json();
+                
+                if(data.error) {
+                    aiResponse.textContent = `Hata: ${data.error.message}`;
+                } else {
+                    const aiText = data.candidates[0].content.parts[0].text;
+                    aiResponse.textContent = aiText;
+                }
+
+            } catch (error) {
+                aiResponse.textContent = "Bağlantı hatası oluştu. Lütfen API anahtarınızın ve model isminizin doğruluğundan emin olun veya internet bağlantınızı kontrol edin.";
+                console.error(error);
+            } finally {
+                aiLoader.style.display = 'none';
+            }
+        }
+    </script>
+</body>
+</html>
+
